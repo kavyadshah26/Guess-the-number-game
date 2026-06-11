@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess the number</title>
+<style>
+    body{
+    background-image: url(https://www.shutterstock.com/shutterstock/photos/2472929019/display_1500/stock-vector-vector-white-question-marks-on-blue-background-2472929019.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+}
+h3{
+    background-color: #8FABD4;
+    padding: 10px;
+    margin-top: 0;
+}
+button{
+    border: none;
+    background-color: #8FABD4;
+    padding: 5px;
+    border-radius: 5px;
+     font-family: 'Courier New', Courier, monospace;
+}
+input{
+        border: none;
+    background-color: #8FABD4;
+    padding: 5px 10px;
+     font-family: 'Courier New', Courier, monospace;
+    border-radius: 5px;
+}
+    </style>
+</head>
+<body>
+    <center>
+<h3>Guess The Number Game</h3>
+<h1>Guess a Number Between 1 and 20:</h1>
+<input type="number" placeholder="Enter Number" id="num1" min="1" max="20">
+<button onclick="numGame()">Submit Guess</button>
+<h2 id="result"></h2>
+    </center>
+    <script>
+const randomNum = Math.floor(Math.random()*20)+1;
+function numGame(){
+    let guessNum = Number(document.getElementById("num1").value);
+
+    if(!guessNum){
+document.getElementById("result").innerHTML = "Plese enter a number!";
+document.getElementById("result").style.color = "red";
+    }
+    else if(guessNum === randomNum){
+document.getElementById("result").innerHTML = "Correct you guessed it!🎉";
+document.getElementById("result").style.color = "green";
+    }
+    else if(guessNum < randomNum){
+        document.getElementById("result").innerHTML = "Low , try again";
+document.getElementById("result").style.color = "#FFAE56";
+    }
+    else{
+                document.getElementById("result").innerHTML = "too high , try again";
+document.getElementById("result").style.color = "#FFAE56";
+    }
+}
+        </script>
+</body>
+    </html>
